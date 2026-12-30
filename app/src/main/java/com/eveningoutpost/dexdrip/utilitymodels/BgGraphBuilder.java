@@ -790,6 +790,15 @@ public class BgGraphBuilder {
                 lines.add(subLine); // iob line
             }
 
+            if (!simple && prediction_enabled && ExternalForecastCurve.isEnabled()) {
+                final List<Line> externalForecastLines = ExternalForecastCurve.buildChartLines(
+                        doMgdl, JoH.tsl(), loaded_start, loaded_end);
+                if (!externalForecastLines.isEmpty()) {
+                    lines.addAll(externalForecastLines);
+                    predictivehours = Math.max(predictivehours, 1);
+                }
+            }
+
             predictive_end_time = simple ? end_time : ((end_time * FUZZER) + (60000 * 10) + (Constants.HOUR_IN_MS * predictivehours)) / FUZZER; // used first in ideal/highline
 //            predictive_end_time = (new Date().getTime() + (60000 * 10) + (1000 * 60 * 60 * predictivehours)) / FUZZER; // used first in ideal/highline
 
