@@ -107,6 +107,7 @@ import com.eveningoutpost.dexdrip.utilitymodels.ColorCache;
 import com.eveningoutpost.dexdrip.utilitymodels.CompatibleApps;
 import com.eveningoutpost.dexdrip.utilitymodels.Constants;
 import com.eveningoutpost.dexdrip.utilitymodels.Experience;
+import com.eveningoutpost.dexdrip.utilitymodels.ExternalForecastCurve;
 import com.eveningoutpost.dexdrip.utilitymodels.Inevitable;
 import com.eveningoutpost.dexdrip.utilitymodels.Intents;
 import com.eveningoutpost.dexdrip.utilitymodels.JamorhamShowcaseDrawer;
@@ -2475,6 +2476,7 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
             Log.d(TAG, "Display not visible - not updating chart");
             return;
         }
+        ExternalForecastCurve.maybeRefreshAsync(source);
         if (reset_viewport) {
             reset_viewport = false;
             //  holdViewport.set(0, 0, 0, 0);

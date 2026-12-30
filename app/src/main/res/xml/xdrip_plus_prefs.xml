@@ -497,6 +497,15 @@
                     android:summary="@string/summary_show_g_prediction"
                     android:title="@string/title_show_g_prediction" />
                 <CheckBoxPreference
+                    android:defaultValue="false"
+                    android:key="show_external_forecast_curve"
+                    android:summary="@string/summary_show_external_forecast_curve"
+                    android:title="@string/title_show_external_forecast_curve" />
+                <Preference
+                    android:key="external_forecast_curve_status"
+                    android:summary="@string/summary_external_forecast_curve_status"
+                    android:title="@string/title_external_forecast_curve_status" />
+                <CheckBoxPreference
                     android:defaultValue="true"
                     android:key="show_smb_icons"
                     android:summary="@string/summary_show_smb_icons"

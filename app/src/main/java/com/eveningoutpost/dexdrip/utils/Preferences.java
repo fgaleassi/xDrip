@@ -113,6 +113,7 @@ import com.eveningoutpost.dexdrip.utilitymodels.ColorPicker;
 import com.eveningoutpost.dexdrip.utilitymodels.ColorPickerDialogFragment;
 import com.eveningoutpost.dexdrip.utilitymodels.Constants;
 import com.eveningoutpost.dexdrip.utilitymodels.Experience;
+import com.eveningoutpost.dexdrip.utilitymodels.ExternalForecastCurve;
 import com.eveningoutpost.dexdrip.utilitymodels.Inevitable;
 import com.eveningoutpost.dexdrip.utilitymodels.Intents;
 import com.eveningoutpost.dexdrip.utilitymodels.Pref;
@@ -1231,6 +1232,46 @@ public class Preferences extends BasePreferenceActivity implements SearchPrefere
             addPreferencesFromResource(R.xml.pref_advanced_settings);
             addPreferencesFromResource(R.xml.xdrip_plus_prefs);
             bindEditTextAttributes();
+
+            final Preference externalForecastToggle = findPreference(ExternalForecastCurve.PREF_ENABLED);
+            final Preference externalForecastStatus = findPreference(ExternalForecastCurve.PREF_STATUS);
+            if (externalForecastStatus != null) {
+                externalForecastStatus.setSummary(ExternalForecastCurve.formatStatusSummary(JoH.tsl()));
+                externalForecastStatus.setOnPreferenceClickListener(preference -> {
+                    if (ExternalForecastCurve.isEnabled()) {
+                        ExternalForecastCurve.maybeRefreshAsync("settings_manual", () -> {
+                            if (isAdded()) {
+                                preference.setSummary(ExternalForecastCurve.formatStatusSummary(JoH.tsl()));
+                            }
+                        });
+                    }
+                    preference.setSummary(ExternalForecastCurve.formatStatusSummary(JoH.tsl()));
+                    return true;
+                });
+            }
+            if (externalForecastToggle != null) {
+                externalForecastToggle.setOnPreferenceChangeListener((preference, newValue) -> {
+                    final boolean enabled = Boolean.TRUE.equals(newValue);
+                    prefs.edit().putBoolean(ExternalForecastCurve.PREF_ENABLED, enabled).apply();
+                    if (enabled) {
+                        if (externalForecastStatus != null) {
+                            externalForecastStatus.setSummary(ExternalForecastCurve.formatStatusSummary(true, JoH.tsl()));
+                        }
+                        ExternalForecastCurve.maybeRefreshAsync("settings_enabled", () -> {
+                            if (isAdded() && externalForecastStatus != null) {
+                                externalForecastStatus.setSummary(ExternalForecastCurve.formatStatusSummary(JoH.tsl()));
+                            }
+                        });
+                    } else {
+                        ExternalForecastCurve.clearCache();
+                        if (externalForecastStatus != null) {
+                            externalForecastStatus.setSummary(ExternalForecastCurve.formatStatusSummary(false, JoH.tsl()));
+                        }
+                    }
+                    Home.staticRefreshBGCharts();
+                    return true;
+                });
+            }
 
             bindPreferenceSummaryToValue(findPreference("persistent_high_threshold_mins"));
             bindPreferenceSummaryToValue(findPreference("persistent_high_repeat_mins"));

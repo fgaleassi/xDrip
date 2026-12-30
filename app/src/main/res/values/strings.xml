@@ -1505,6 +1505,10 @@
     <string name="title_show_basal_line">Show Basal TBR</string>
     <string name="summary_show_g_prediction">Show Dex predictive glucose dots</string>
     <string name="title_show_g_prediction">Dex Prediction</string>
+    <string name="summary_show_external_forecast_curve">Show optional read-only Nightscout glyc-curve forecast (+5 to +30 min)</string>
+    <string name="title_show_external_forecast_curve">External Forecast Curve</string>
+    <string name="summary_external_forecast_curve_status">Disabled (off by default)</string>
+    <string name="title_external_forecast_curve_status">External Forecast Status</string>
     <string name="summary_show_smb_icons">Declutter graph with treatment icons for small boluses</string>
     <string name="title_show_smb_icons">Show micro bolus icons</string>
     <string name="summary_show_medtrum_secondary">Show alternate glucose dots</string>
